@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Junior Tamessawa - Personal Trainer</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * {margin:0; padding:0; box-sizing:border-box; font-family: 'Poppins', sans-serif;}
+  body {background:#0d0d0d; color:#eaeaea; line-height:1.6; scroll-behavior:smooth; overflow-x:hidden;}
+  a {text-decoration:none; color:#00e676;}
+  img {display:block; max-width:100%;}
+
+  /* HEADER */
+  header {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1rem 2rem; position:sticky; top:0; z-index:100;
+    background:linear-gradient(90deg,#0d0d0d 0%,#1b5e20 100%);
+    box-shadow:0 5px 20px rgba(0,0,0,0.5); flex-wrap:wrap;
+  }
+  header h1 {
+    color:#00e676; font-size:2.2rem; font-weight:700; letter-spacing:1.5px;
+    text-transform:uppercase; text-shadow:0 2px 6px rgba(0,0,0,0.6);
+  }
+  nav ul {display:flex; gap:1.5rem; list-style:none; flex-wrap:wrap; justify-content:center; width:100%; margin-top:0.5rem;}
+  nav ul li a {color:#eaeaea; font-weight:600; transition:0.3s; font-size:1rem;}
+  nav ul li a:hover {color:#00e676; transform:scale(1.05);}
+
+  /* HERO */
+  .hero {display:flex; flex-wrap:wrap-reverse; align-items:center; justify-content:center; padding:3rem 1.5rem; background:linear-gradient(180deg,#121212 0%,#1b1b1b 100%);}
+  .hero-img {flex:1; min-width:250px; max-width:350px; margin:1rem; border-radius:25px; border:4px solid #00e676; overflow:hidden; transition:transform .5s, box-shadow .5s;}
+  .hero-img:hover {transform:scale(1.05); box-shadow:0 0 20px #00e676;}
+  .hero-content {flex:1; min-width:250px; margin:1rem; animation:fadeIn 1.2s ease forwards;}
+  .hero-content h2 {font-size:2rem; color:#00e676; margin-bottom:1rem; font-weight:700; letter-spacing:1px;}
+  .hero-content p {font-size:1rem; margin-bottom:1rem; color:#d4d4d4;}
+  .horarios {margin-top:1rem; background:#1b1b1b; padding:1.2rem; border-left:6px solid #00e676; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.5);}
+  .horarios h3 {color:#00e676; font-size:1.2rem; margin-bottom:0.5rem;}
+  .horarios p {color:#eaeaea; font-size:1rem;}
+
+  /* PLANOS */
+  .plans-section {padding:4rem 1.5rem; background:#0f0f0f; text-align:center;}
+  .plans-section h2 {color:#00e676; font-size:2rem; margin-bottom:2rem;}
+  .plans-container {display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.5rem;}
+  .plan-card {background:#1c1c1c; border-radius:15px; padding:1.5rem; box-shadow:0 6px 15px rgba(0,0,0,0.5); transition:transform .3s, box-shadow .3s;}
+  .plan-card:hover {transform:translateY(-3px); box-shadow:0 8px 20px rgba(0,230,118,0.5);}
+  .plan-card h3 {color:#00e676; margin-bottom:0.8rem; font-size:1.3rem;}
+  .plan-card p {color:#e0e0e0; margin-bottom:1rem; font-size:0.95rem;}
+  .plan-card button {background:#00e676; color:#000; padding:0.6rem 2rem; border:none; border-radius:50px; cursor:pointer; font-weight:600; font-size:0.95rem; transition:all .3s;}
+  .plan-card button:hover {background:#1de9b6; transform:translateY(-2px);}
+
+  /* ESTATÍSTICAS */
+  .stats-section {padding:4rem 1.5rem; background:linear-gradient(135deg,#121212 0%,#1b5e20 100%); text-align:center;}
+  .stats-section h2 {color:#00e676; font-size:1.8rem; margin-bottom:2rem;}
+  .stats {display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;}
+  .stat-card {background:#1c1c1c; padding:1rem 1.5rem; border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,0.5);}
+  .stat-card h3 {font-size:1.5rem; color:#00e676; margin-bottom:0.3rem;}
+  .stat-card p {color:#eaeaea; font-size:0.9rem;}
+
+  /* CALENDÁRIO */
+  .calendar-section {padding:3rem 1.5rem; text-align:center; background:#0f0f0f;}
+  .calendar-section h2 {font-size:1.8rem; margin-bottom:1.5rem; color:#00e676; font-weight:700;}
+  .calendar {display:grid; grid-template-columns:repeat(7,1fr); gap:8px; max-width:100%; margin:0 auto;}
+  .day {padding:0.8rem; background:#1c1c1c; border-radius:10px; cursor:pointer; transition: all .3s ease; font-weight:600; color:#eaeaea; box-shadow:0 3px 8px rgba(0,0,0,0.3);}
+  .day:hover {background:#2e2e2e; transform:scale(1.05);}
+  .day.selected {background:#00e676; color:#000; box-shadow:0 0 12px #00e676; transform:scale(1.1);}
+  .contact-btn {background:#00e676; color:#000; padding:0.8rem 2.5rem; border:none; border-radius:50px; cursor:pointer; font-size:1rem; font-weight:600; transition: all .3s; box-shadow:0 5px 12px rgba(0,230,118,0.4);}
+  .contact-btn:hover {background:#1de9b6; transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,230,118,0.5);}
+
+  /* CONTATO */
+  .contact-section {padding:4rem 1.5rem; text-align:center; background:linear-gradient(135deg,#121212 0%,#1b5e20 100%);}
+  .contact-section h2 {color:#00e676; font-size:1.8rem; margin-bottom:1rem;}
+  .contact-section p {max-width:100%; margin:0 auto 1.5rem auto; color:#e0e0e0; font-size:1rem;}
+  .contact-section a {margin:0 0.5rem; display:inline-block; font-weight:600;}
+
+  /* FOOTER */
+  footer {background:#0e0e0e; text-align:center; padding:2rem; color:#777; font-size:0.85rem; letter-spacing:0.5px;}
+
+  @keyframes fadeIn {0%{opacity:0; transform:translateY(20px);}100%{opacity:1; transform:translateY(0);}}
+
+  /* RESPONSIVO */
+  @media(max-width:768px){
+    .hero {flex-direction:column;}
+    .hero-content h2 {font-size:1.8rem;}
+    .hero-content p {font-size:0.95rem;}
+    .plans-container {grid-template-columns:1fr;}
+    .stats {flex-direction:column; gap:1rem;}
+    .stat-card {width:70%; margin:0 auto;}
+    .calendar {grid-template-columns:repeat(4,1fr);}
+    .day {padding:1rem; font-size:0.9rem;}
+  }
+  @media(max-width:480px){
+    header h1 {font-size:1.8rem;}
+    nav ul {flex-direction:column; gap:0.5rem; margin-top:0.5rem;}
+    .hero-content h2 {font-size:1.5rem;}
+    .hero-content p {font-size:0.9rem;}
+    .plan-card h3 {font-size:1.2rem;}
+    .plan-card p {font-size:0.9rem;}
+    .contact-btn {width:80%; padding:0.7rem;}
+    .calendar {grid-template-columns:repeat(3,1fr);}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Junior Tamessawa</h1>
+  <nav>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#plans">Planos</a></li>
+      <li><a href="#stats">Estatísticas</a></li>
+      <li><a href="#calendario">Calendário</a></li>
+      <li><a href="#contato">Contato</a></li>
+      <li><a href="https://instagram.com/juniortamessawa" target="_blank">@juniortamessawa</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="sobre">
+  <div class="hero-img">
+    <img src="juniro.png" alt="Foto de Junior Tamessawa">
+  </div>
+  <div class="hero-content">
+    <h2>Transforme seu Corpo com Junior Tamessawa</h2>
+    <p>Personal Trainer da academia FIT3 com anos de experiência em treinos funcionais e musculação. Junior é apaixonado por ajudar seus alunos a alcançar seus objetivos com programas personalizados, acompanhamento constante e motivação diária.</p>
+    <div class="horarios">
+      <h3>Horários de Atendimento</h3>
+      <p><strong>Segunda a Sexta</strong><br>
+      Manhã: 5h às 9h<br>
+      Noite: 18h às 20h</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="plans-section" id="plans">
+  <h2>Planos e Serviços</h2>
+  <div class="plans-container">
+    <div class="plan-card">
+      <h3>2 Dias por Semana</h3>
+      <p>Treinos personalizados 2 dias por semana</p>
+      <button>R$90</button>
+    </div>
+    <div class="plan-card">
+      <h3>3 Dias por Semana</h3>
+      <p>Treinos personalizados 3 dias por semana</p>
+      <button>R$100</button>
+    </div>
+    <div class="plan-card">
+      <h3>Aula Experimental</h3>
+      <p>Uma aula experimental gratuita para você.</p>
+      <button>Agendar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ESTATÍSTICAS -->
+<section class="stats-section" id="stats">
+  <h2>Resultados de Junior</h2>
+  <div class="stats">
+    <div class="stat-card"><h3>+500</h3><p>Alunos satisfeitos</p></div>
+    <div class="stat-card"><h3>10</h3><p>Anos de experiência</p></div>
+  </div>
+</section>
+
+<!-- CALENDÁRIO -->
+<section class="calendar-section" id="calendario">
+  <h2>Agende Seu Treino</h2>
+  <div class="calendar" id="calendar"></div>
+  <button id="whatsBtn" class="contact-btn" style="display:none;margin-top:2rem;">Entrar em contato via WhatsApp</button>
+</section>
+
+<!-- CONTATO -->
+<section class="contact-section" id="contato">
+  <h2>Entre em Contato</h2>
+  <p>Agende sua aula experimental ou tire dúvidas sobre planos e horários. Vamos juntos dar o primeiro passo rumo ao seu melhor shape!</p>
+  <a href="https://wa.me/554396338052" target="_blank"><button class="contact-btn">Falar com Junior</button></a>
+  <a href="https://instagram.com/juniortamessawa" target="_blank" class="contact-btn">Instagram</a>
+</section>
+
+<footer>&copy; 2025 Junior Tamessawa - FIT3 Academia</footer>
+
+<script>
+  const calendar = document.getElementById('calendar');
+  const whatsBtn = document.getElementById('whatsBtn');
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+
+  // Função para gerar calendário com dias corretos
+  function generateCalendar(year, month) {
+    calendar.innerHTML = '';
+    const firstDay = new Date(year, month, 1).getDay(); // dia da semana do 1º dia
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    // Preenche espaços vazios antes do primeiro dia
+    for(let i=0;i<firstDay;i++){
+      const emptyDiv = document.createElement('div');
+      emptyDiv.classList.add('day');
+      emptyDiv.style.visibility='hidden';
+      calendar.appendChild(emptyDiv);
+    }
+
+    // Dias do mês
+    for(let d=1; d<=daysInMonth; d++){
+      const dayDiv = document.createElement('div');
+      dayDiv.classList.add('day');
+      dayDiv.textContent = d;
+      dayDiv.addEventListener('click', () => {
+        document.querySelectorAll('.day').forEach(day => day.classList.remove('selected'));
+        dayDiv.classList.add('selected');
+        whatsBtn.style.display = 'inline-block';
+        const dateSelected = `${d}/${month+1}/${year}`;
+        whatsBtn.onclick = () => {
+          const msg = encodeURIComponent(`Olá Junior, gostaria de agendar um treino para o dia ${dateSelected}.`);
+          window.open(`https://wa.me/554396338052?text=${msg}`,'_blank');
+        };
+      });
+      calendar.appendChild(dayDiv);
+    }
+  }
+
+  generateCalendar(year, month);
+</script>
+</body>
+</html>
